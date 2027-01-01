@@ -12,6 +12,24 @@ describe("local CV data", () => {
     expect(past.every(item => item.end)).toBe(true)
   })
 
+  it("lists only the confirmed roles", () => {
+    expect(experience.map(item => item.id)).toEqual([
+      "capgemini-2024",
+      "mckinsey",
+      "accenture",
+      "ikea",
+      "capgemini-2019",
+    ])
+    expect(
+      experience.some(
+        item =>
+          item.id === "psngr" ||
+          item.company === "psngr" ||
+          item.role === "Frontend Developer"
+      )
+    ).toBe(false)
+  })
+
   it("keeps verified education and certifications", () => {
     expect(education[0].school).toEqual("Codeworks")
     expect(certifications.length).toBeGreaterThan(0)

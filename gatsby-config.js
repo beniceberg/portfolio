@@ -53,7 +53,9 @@ plugins.push({
   options: {
     projectId: sanityProjectId,
     dataset: sanityDataset,
-    token: process.env.SANITY_TOKEN || undefined,
+    // Public pages build from src/data. Do not send SANITY_TOKEN: a stale
+    // token in the Netlify environment makes schema fetch fail with
+    // "Session not found".
     watchMode: process.env.NODE_ENV !== "production",
     overlayDraft: false,
   },

@@ -94,19 +94,4 @@ export const experience: ExperienceItem[] = [
       },
     ],
   },
-  {
-    id: "psngr",
-    company: "psngr",
-    role: "Frontend Developer",
-    location: "Amsterdam, the Netherlands",
-    start: "08/2018",
-    end: "04/2019",
-    highlights: [
-      {
-        description:
-          "Develop pixel-perfect, reusable React components for use in an enterprise level application.",
-        tags: ["React", "Redux"],
-      },
-    ],
-  },
 ]
