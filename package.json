@@ -15,8 +15,6 @@
     "gatsby": "^2.19.18",
     "gatsby-cli": "^2.8.26",
     "gatsby-image": "^2.2.34",
-    "gatsby-plugin-gdpr-cookies": "^1.0.7",
-    "gatsby-plugin-google-analytics": "^2.3.1",
     "gatsby-plugin-manifest": "^2.2.31",
     "gatsby-plugin-module-resolver": "^1.0.3",
     "gatsby-plugin-no-javascript": "^2.0.5",
@@ -32,12 +30,11 @@
     "gatsby-source-filesystem": "^2.1.40",
     "gatsby-source-sanity": "^5.0.5",
     "gatsby-transformer-sharp": "^2.3.7",
-    "lodash": "^4.17.15",
+    "lodash": "^4.17.21",
     "normalize.css": "^8.0.1",
     "preact": "^10.2.1",
     "prop-types": "^15.7.2",
     "react": "^16.12.0",
-    "react-cookie-consent": "^5.0.1",
     "react-dom": "^16.12.0",
     "react-helmet": "^5.2.1",
     "react-syntax-highlighter": "^12.2.1"
@@ -59,17 +56,21 @@
     "gatsby"
   ],
   "license": "MIT",
+  "engines": {
+    "node": ">=18 <19"
+  },
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider gatsby build",
+    "develop": "NODE_OPTIONS=--openssl-legacy-provider gatsby develop",
     "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
     "start": "npm run develop",
     "serve": "gatsby serve",
-    "clean": "gatsby clean",
+    "clean": "NODE_OPTIONS=--openssl-legacy-provider gatsby clean",
     "test": "jest --coverage"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/beniceberg/beneisenberg"
-  }
+    "url": "https://github.com/beniceberg/portfolio"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

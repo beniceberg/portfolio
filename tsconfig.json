@@ -22,6 +22,7 @@
     "@atoms/*": ["/atoms/*"],
     "@components/*": ["/components/*"],
     "@assets/*": ["/assets/*"],
-    "@helpers/*": ["/helpers/*"]
+    "@helpers/*": ["/helpers/*"],
+    "@data/*": ["/data/*"]
   }
 }

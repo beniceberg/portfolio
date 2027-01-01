@@ -1,4 +1,4 @@
-import { normalizeTelNo, calculateAge } from "../helpers"
+import { normalizeTelNo } from "../helpers"
 // jest.mock(() => {
 //   Date: fn((x) => x ? new Date(x) : )
 // })

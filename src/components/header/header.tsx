@@ -33,14 +33,13 @@ const Header: FunctionComponent<LocationPropType> = ({ location }) => {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const toggleMenu = () => setMenuOpen(!menuOpen)
-
-  const handleEsc = () => menuOpen && setMenuOpen(!menuOpen)
+  const closeMenu = () => setMenuOpen(false)
 
   return (
     <header id="header">
       <div className={styles.wrapper}>
-        <Link to="/" className={styles.logoWrapper} tabIndex={0}>
-          <img className={styles.thumbnail} src={ben} alt="Ben" />
+        <Link to="/" className={styles.logoWrapper}>
+          <img className={styles.thumbnail} src={ben} alt="" />
           <span className={styles.siteTitle}>
             {data.site.siteMetadata.title}
             <span className={styles.siteSubTitle}>
@@ -49,9 +48,14 @@ const Header: FunctionComponent<LocationPropType> = ({ location }) => {
           </span>
         </Link>
 
-        <Button title="Menu" onClick={toggleMenu}/>
+        <Button
+          title="Menu"
+          onClick={toggleMenu}
+          ariaExpanded={menuOpen}
+          ariaControls="menu"
+        />
       </div>
-      <Menu handleEsc={handleEsc} open={menuOpen} location={location} />
+      <Menu closeMenu={closeMenu} open={menuOpen} location={location} />
     </header>
   )
 }

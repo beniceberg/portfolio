@@ -1,11 +1,9 @@
 import React, { FunctionComponent } from "react"
 import { useStaticQuery, graphql } from "gatsby"
 import PropTypes from "prop-types"
-import { OutboundLink } from "gatsby-plugin-google-analytics"
 
 import { TSiteMetaData } from "../../atoms/seo/seoTypes"
-
-// import styles from "./github.module.css"
+import Outbound from "@atoms/outbound/outbound"
 import github from "@assets/images/github.svg"
 
 type TStaticQuerySite = {
@@ -20,39 +18,45 @@ type GithubPropType = {
   className?: string
 }
 
-const Github: FunctionComponent<GithubPropType> = ({ hideIcon, showText, className }) => {
-  const { site: { siteMetadata } }: TStaticQuerySite = useStaticQuery(graphql`
-  query {
-    site {
-      siteMetadata {
-        github
+const Github: FunctionComponent<GithubPropType> = ({
+  hideIcon,
+  showText,
+  className,
+}) => {
+  const {
+    site: { siteMetadata },
+  }: TStaticQuerySite = useStaticQuery(graphql`
+    query {
+      site {
+        siteMetadata {
+          github
+        }
       }
     }
-  }
-`)
+  `)
   return (
-    <OutboundLink
+    <Outbound
       href={siteMetadata.github}
       title="My GitHub Profile"
-      target="_blank"
-      rel="noopener"
       className={className}
     >
-      {!hideIcon && <img src={github} alt="GitHub icon" />}
+      {!hideIcon && <img src={github} alt="" />}
       {showText && siteMetadata.github.replace("https://", "")}
-    </OutboundLink>
-)}
+      {!showText && hideIcon ? "GitHub" : null}
+    </Outbound>
+  )
+}
 
 Github.propTypes = {
   hideIcon: PropTypes.bool,
   showText: PropTypes.bool,
-  className: PropTypes.string
+  className: PropTypes.string,
 }
 
 Github.defaultProps = {
   hideIcon: false,
   showText: true,
-  className: ''
+  className: "",
 }
 
 export default Github

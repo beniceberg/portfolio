@@ -8,40 +8,65 @@ import styles from "./menu.module.css"
 import { LocationPropType } from "../../helpers/types"
 
 type MenuPropTypes = LocationPropType & {
-  handleEsc: Function
-  open: Boolean
+  closeMenu: () => void
+  open: boolean
 }
 
-const Menu: FunctionComponent<MenuPropTypes> = ({ handleEsc, open, location }) => {
+const Menu: FunctionComponent<MenuPropTypes> = ({
+  closeMenu,
+  open,
+  location,
+}) => {
   const menu = [
     { to: "/", title: "Home", slug: "home" },
     { to: "/about", title: "About", slug: "about" },
     { to: "/blog", title: "Blog", slug: "blog" },
-    { to: "/cv", title: "C V", slug: "cv" },
+    { to: "/cv", title: "CV", slug: "cv" },
   ]
-  
-  const removeEvent = () => {
-    window.removeEventListener("keyup", handleKeyUp)
-    window.removeEventListener("click", handleClick)
-    handleEsc()
-  }
 
-  const handleKeyUp = (e: KeyboardEvent) => e.key === 'Escape' && removeEvent()
-  const handleClick = (e: MouseEvent) => e.target && e.target.id !== 'menu' && removeEvent()
-  
   useEffect(() => {
-    open && window.addEventListener("keyup", handleKeyUp)
-    open && window.addEventListener("click", handleClick)
-  }, [open])
+    if (!open) {
+      return undefined
+    }
+
+    const handleKeyUp = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeMenu()
+      }
+    }
+
+    window.addEventListener("keyup", handleKeyUp)
+    return () => window.removeEventListener("keyup", handleKeyUp)
+  }, [open, closeMenu])
 
   return (
-    <div className={`${styles.wrapper} ${open ? ``: styles.hidden}`} id="menu">
+    <div
+      className={`${styles.wrapper} ${open ? `` : styles.hidden}`}
+      id="menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
+      aria-hidden={!open}
+    >
       <div className={styles.buttonWrapper}>
-        <Button title="Close" color="white" onClick={removeEvent} transparant />
+        <Button title="Close" color="white" onClick={closeMenu} transparant />
       </div>
-      {menu.map(({to, slug, title}) => (
-        <Link to={to} key={slug} onClick={removeEvent} className={location && location.pathname === to ? styles.active : styles.passive} >{title}</Link>
-      ))}
+      <nav aria-label="Main">
+        {menu.map(({ to, slug, title }) => (
+          <Link
+            to={to}
+            key={slug}
+            onClick={closeMenu}
+            className={
+              location && location.pathname.replace(/\/$/, "") === to.replace(/\/$/, "")
+                ? styles.active
+                : styles.passive
+            }
+          >
+            {title}
+          </Link>
+        ))}
+      </nav>
     </div>
   )
 }

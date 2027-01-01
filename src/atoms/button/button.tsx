@@ -9,13 +9,26 @@ type ButtonPropType = {
   color?: string
   transparant?: Boolean
   onClick: MouseEventHandler
+  ariaExpanded?: boolean
+  ariaControls?: string
 }
 
-const Button: FunctionComponent<ButtonPropType> = ({ title, color = 'black', transparant, onClick }) => (
+const Button: FunctionComponent<ButtonPropType> = ({
+  title,
+  color = "black",
+  transparant,
+  onClick,
+  ariaExpanded,
+  ariaControls,
+}) => (
   <button
-    className={classnames(styles.button, styles[color], { [styles.transparant]: transparant } )}
-    tabIndex={0}
+    type="button"
+    className={classnames(styles.button, styles[color], {
+      [styles.transparant]: transparant,
+    })}
     onClick={onClick}
+    aria-expanded={ariaExpanded}
+    aria-controls={ariaControls}
   >
     {title}
   </button>
@@ -26,10 +39,12 @@ Button.propTypes = {
   color: PropTypes.string,
   transparant: PropTypes.bool,
   onClick: PropTypes.func.isRequired,
+  ariaExpanded: PropTypes.bool,
+  ariaControls: PropTypes.string,
 }
 
 Button.defaultProps = {
-  color: 'black',
+  color: "black",
   transparant: false,
 }
 

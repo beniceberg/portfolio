@@ -1,3 +1,18 @@
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 1rem;
+}
+
+.skipLink:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
 .layoutWrapper {
   display: flex;
   flex-direction: column;
@@ -9,20 +24,19 @@
 
 .main {
   width: 100%;
-  overflow: scroll;
+  overflow: auto;
   flex: 1 1 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.25rem 12rem;
 }
 
 @media only screen and (min-width: 768px) {
   .main {
-    padding: 0 2rem;
+    padding: 0 2rem 8rem;
   }
 }
 
 .content {
   width: 100%;
-  height: calc(100% - 200px);
   max-width: 768px;
-  margin: 100px auto;
+  margin: 100px auto 0;
 }

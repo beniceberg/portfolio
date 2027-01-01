@@ -11,12 +11,14 @@
 
 This project is set up using [TypeScript](https://www.typescriptlang.org/) as a programming language in a [Gatsby](https://www.gatsbyjs.org) framework with [Sanity](https://www.sanity.io/) as a content management system.
 
+Use Node 18 (see `.nvmrc`). The public pages build from local content in `src/data`, so a Sanity token is not required for `yarn build`.
+
 1. **Clone the repo to your local system.**
 
 First fork the repo to your own github account, then hit **clone or download** and copy the HTTPS url. Then go to your terminal and clone the repository.
 
 ```shell
-$ git clone https://github.com/<your-github-account>/beneisenberg.git
+$ git clone https://github.com/<your-github-account>/portfolio.git
 ```
 
 2. **Setup Sanity**
@@ -38,12 +40,12 @@ In the terminal run
   $ sanity bedug --secrets
 ```
 
-Copy the Authentication `Auth token`, api `projectId` and `dataset` and add them to your `.env` file in the root directory of this project.
+Sanity is optional. If you still want Gatsby to source the CMS, copy `.env.example` to `.env` and add a **read-only** token. Do not commit `.env` or put a write token in the frontend build.
 
 ```
   SANITY_PROJECT_ID=<api-projectid>
   SANITY_DATASET=<api-dataset>
-  SANITY_TOKEN=<auth-token>
+  SANITY_TOKEN=<read-only-token>
 ```
 
 Navigate into the sanity directory and start it up.

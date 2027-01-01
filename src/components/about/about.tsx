@@ -6,6 +6,7 @@ import Github from "@atoms/github/github"
 import Email from "@atoms/email/email"
 import LinkedIn from "@atoms/linkedIn/linkedIn"
 import { TSiteMetaData } from "../../atoms/seo/seoTypes"
+import { profile } from "@data/profile"
 
 import styles from "./about.module.css"
 
@@ -15,7 +16,7 @@ type TStaticQuerySite = {
   }
 }
 
-const mediaList: string[] = ['telNo', 'email', 'github', 'linkedIn']
+const mediaList: string[] = ["telNo", "email", "github", "linkedIn"]
 
 const renderMediaTrigger = (media: string) => {
   switch (media) {
@@ -27,6 +28,8 @@ const renderMediaTrigger = (media: string) => {
       return "check my github"
     case "linkedIn":
       return "connect on LinkedIn"
+    default:
+      return "get in touch"
   }
 }
 
@@ -40,45 +43,62 @@ const renderMedia = (media: string) => {
       return <Github hideIcon className={styles[media]} />
     case "linkedIn":
       return <LinkedIn hideIcon className={styles[media]} />
+    default:
+      return null
   }
 }
 
 const About: FunctionComponent = () => {
-  const { site: { siteMetadata } }: TStaticQuerySite = useStaticQuery(graphql`
+  const {
+    site: { siteMetadata },
+  }: TStaticQuerySite = useStaticQuery(graphql`
     query {
       site {
         siteMetadata {
-            author
-          }
+          author
         }
       }
-    `)
+    }
+  `)
 
-    const [media, setMedia] = useState(0)
-    
-    const changeMedia = () => setMedia(media === mediaList.length -1 ? 0 : media+1)
+  const [media, setMedia] = useState(0)
+
+  const changeMedia = () =>
+    setMedia(media === mediaList.length - 1 ? 0 : media + 1)
 
   return (
     <section className={styles.about}>
-    <h1 className={styles.title}>About me</h1>
-    <p className={styles.intro}>
-      <span>{`Hi my name is ${siteMetadata.author}`}<b>(No sh*t)</b>.</span>
-      <span>I'm a software developer settled in <b>Amsterdam</b>.</span>
-      <span>I build <b>fun</b>, <b>flexible</b> and <b>scalable</b> applications.</span>
-      <span>
-        Want to <b>find out more</b>{`, or `}
-        <span onClick={changeMedia} className={`${styles[mediaList[media]]} ${styles.smooth}`}>
-          {renderMediaTrigger(mediaList[media])}
+      <h1 className={styles.title}>About me</h1>
+      <p className={styles.intro}>
+        <span>{`Hi, my name is ${siteMetadata.author}`}<b>(No sh*t)</b>.</span>
+        <span>
+          I'm a cloud engineer and consultant settled in <b>Amsterdam</b>.
         </span>
-        ?
-      </span>
-      <span>
-        <b>Contact me</b>
-        {` at `}
-        <span >{renderMedia(mediaList[media])}</span>
-      </span>
-    </p>
-  </section>
-)}
+        <span>{profile.about}</span>
+        <span>
+          I currently work as a <b>Cloud Engineer Consultant</b> at{" "}
+          <b>Capgemini</b>.
+        </span>
+        <span>
+          Want to <b>find out more</b>
+          {`, or `}
+          <button
+            type="button"
+            onClick={changeMedia}
+            className={`${styles.smooth} ${styles.mediaToggle}`}
+          >
+            {renderMediaTrigger(mediaList[media])}
+          </button>
+          ?
+        </span>
+        <span>
+          <b>Contact me</b>
+          {` at `}
+          <span>{renderMedia(mediaList[media])}</span>
+        </span>
+      </p>
+    </section>
+  )
+}
 
 export default About
