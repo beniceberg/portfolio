@@ -1,11 +1,9 @@
 import React, { FunctionComponent } from "react"
 import { useStaticQuery, graphql } from "gatsby"
 import PropTypes from "prop-types"
-import { OutboundLink } from "gatsby-plugin-google-analytics"
 
 import { TSiteMetaData } from "../seo/seoTypes"
-
-// import styles from "./linkedIn.module.css"
+import Outbound from "@atoms/outbound/outbound"
 import linkedIn from "@assets/images/linkedIn.svg"
 
 type TStaticQuerySite = {
@@ -20,39 +18,46 @@ type LinkedInPropType = {
   className?: string
 }
 
-const LinkedIn: FunctionComponent<LinkedInPropType> = ({ hideIcon, showText, className }) => {
-  const { site: { siteMetadata } }: TStaticQuerySite = useStaticQuery(graphql`
-  query {
-    site {
-      siteMetadata {
-        linkedIn
+const LinkedIn: FunctionComponent<LinkedInPropType> = ({
+  hideIcon,
+  showText,
+  className,
+}) => {
+  const {
+    site: { siteMetadata },
+  }: TStaticQuerySite = useStaticQuery(graphql`
+    query {
+      site {
+        siteMetadata {
+          linkedIn
+        }
       }
     }
-  }
-`)
+  `)
   return (
-    <OutboundLink
+    <Outbound
       href={siteMetadata.linkedIn}
       title="My LinkedIn Profile"
-      target="_blank"
-      rel="noopener"
       className={className}
     >
-      {!hideIcon && <img src={linkedIn} alt="LinkedIn icon" />}
-      {showText && siteMetadata.linkedIn.replace('https://www.linkedin.com/', '')}
-    </OutboundLink>
-)}
+      {!hideIcon && <img src={linkedIn} alt="" />}
+      {showText &&
+        siteMetadata.linkedIn.replace("https://www.linkedin.com/", "")}
+      {!showText && hideIcon ? "LinkedIn" : null}
+    </Outbound>
+  )
+}
 
 LinkedIn.propTypes = {
   hideIcon: PropTypes.bool,
   showText: PropTypes.bool,
-  className: PropTypes.string
+  className: PropTypes.string,
 }
 
 LinkedIn.defaultProps = {
   hideIcon: false,
   showText: true,
-  className: ''
+  className: "",
 }
 
 export default LinkedIn

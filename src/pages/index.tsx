@@ -2,21 +2,22 @@ import React, { FunctionComponent, useEffect } from "react"
 
 import Landing from "@components/landing/landing"
 import SEO from "@atoms/seo/seo"
-import CookieConsent from "@atoms/cookieconsent/CookieConsent"
 
 import play from "../helpers/dust"
 
 const IndexPage: FunctionComponent = () => {
-  useEffect(() => { play() }, [])
+  useEffect(() => {
+    play()
+  }, [])
   return (
     <>
       <div id="canvas" />
       <SEO
-        title="Freelance full-stack developer"
-        description="Freelance full-stack developer working with React, Vuejs and TypeScript in front-end and Expressjs in back-end."
+        title="Cloud engineer and consultant"
+        description="Ben Eisenberg is a cloud engineer and consultant based in Amsterdam."
+        path="/"
       />
-      <Landing/>
-      <CookieConsent />
+      <Landing />
     </>
   )
 }

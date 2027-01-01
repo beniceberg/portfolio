@@ -16,30 +16,33 @@ type TStaticQuerySite = {
 }
 
 const Footer: FunctionComponent = () => {
-  const { site: { siteMetadata } }: TStaticQuerySite = useStaticQuery(graphql`
-  query {
-    site {
-      siteMetadata {
-        author
+  const {
+    site: { siteMetadata },
+  }: TStaticQuerySite = useStaticQuery(graphql`
+    query {
+      site {
+        siteMetadata {
+          author
+        }
       }
     }
-  }
-`)
+  `)
   return (
-  <footer className={styles.footer}>
-    <p>
-      <strong>{siteMetadata.author}</strong>
-      <br />
-      <Email at />
-      <br />
-      <WhatsApp />
-      <br />
-      <Github />
-      <br />
-      <LinkedIn />
-    </p>
-    <p className={styles.copyright}>© {new Date().getFullYear()} Ben Eisenberg</p>
-  </footer>
-)}
+    <footer className={styles.footer}>
+      <p>
+        <strong>{siteMetadata.author}</strong>
+      </p>
+      <nav className={styles.links} aria-label="Contact">
+        <Email at />
+        <WhatsApp />
+        <Github />
+        <LinkedIn />
+      </nav>
+      <p className={styles.copyright}>
+        © {new Date().getFullYear()} Ben Eisenberg
+      </p>
+    </footer>
+  )
+}
 
 export default Footer

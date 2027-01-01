@@ -1,56 +1,36 @@
 import React, { FunctionComponent } from "react"
-import { graphql } from "gatsby"
+import { Link } from "gatsby"
 
 import Layout from "@atoms/layout/layout"
 import SEO from "@atoms/seo/seo"
-import ExcerptWrapper from "@components/excerpt/excerptWrapper"
-import Construction from "@components/construction/construction"
-
-import { PostType } from "../components/post/postTypes"
+import { posts } from "@data/blog"
+import { getBlogUrl } from "../helpers/helpers"
 import { LocationPropType } from "../helpers/types"
+import styles from "../components/excerpt/excerpt.module.css"
 
-type BlogPagePropTypes = LocationPropType & {
-  data: {
-    posts: {
-      edges: PostType[]
-    }
-  }
-}
-
-export const query = graphql`
-  query MyBlogPostsQuery {
-    posts: allSanityPost(
-      sort: { fields: publishedAt, order: DESC }
-      filter: { mainImage: { _key: {}, _type: { eq: "image" } } }
-    ) {
-      edges {
-        node {
-          id
-          title
-          excerpt
-          slug {
-            current
-          }
-          language {
-            key
-          }
-          publishedAt(formatString: "YYYY/MM")
-        }
-      }
-    }
-  }
-`
-
-const BlogPage: FunctionComponent<BlogPagePropTypes> = ({ data, location }) => {
+const BlogPage: FunctionComponent<LocationPropType> = ({ location }) => {
   return (
-    <Layout location={location} >
+    <Layout location={location}>
       <SEO
-        title="Blogs posts full-stack developer"
-        description="Freelance full-stack developer working with React, Vuejs and TypeScript in front-end and Expressjs in back-end."
+        title="Blog"
+        description="Notes and articles by Ben Eisenberg."
+        path="/blog/"
       />
-      {data.posts.edges.length 
-        ? <ExcerptWrapper posts={data.posts.edges} /> 
-        : <Construction />}
+      <h1>Blog</h1>
+      <div className={styles.wrapper}>
+        {posts.map(post => (
+          <article className={styles.article} key={post.slug}>
+            <Link className={styles.link} to={`/${getBlogUrl(post.slug)}`}>
+              <h2 className={styles.title}>
+                {post.title}
+                <span aria-hidden="true">{post.language === "nl" ? "🇳🇱" : "🇬🇧"}</span>
+              </h2>
+              <p className={styles.description}>{post.excerpt}</p>
+              <p className={styles.description}>{post.publishedAt}</p>
+            </Link>
+          </article>
+        ))}
+      </div>
     </Layout>
   )
 }

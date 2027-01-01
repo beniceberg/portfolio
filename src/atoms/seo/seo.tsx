@@ -10,7 +10,7 @@ type TSeoProps = {
   description: string
   meta?: []
   imageUrl?: string
-  postUrl?: string
+  path?: string
   publishedAt?: string
   type?: string
 }
@@ -27,7 +27,7 @@ const SEO: FunctionComponent<TSeoProps> = ({
   description,
   meta = [],
   imageUrl,
-  postUrl,
+  path = "/",
   publishedAt,
   type,
 }) => {
@@ -40,6 +40,8 @@ const SEO: FunctionComponent<TSeoProps> = ({
             description
             author
             url
+            linkedIn
+            github
           }
         }
       }
@@ -47,6 +49,7 @@ const SEO: FunctionComponent<TSeoProps> = ({
   )
 
   const metaDescription = description || site.siteMetadata.description
+  const canonical = `${site.siteMetadata.url}${path === "/" ? "/" : path}`
 
   const metaTags = [
     {
@@ -70,16 +73,16 @@ const SEO: FunctionComponent<TSeoProps> = ({
       content: type ? type : `website`,
     },
     {
+      property: `og:url`,
+      content: canonical,
+    },
+    {
       property: `og:site_name`,
-      content: `${site.siteMetadata.title} ${site.siteMetadata.description}`,
+      content: site.siteMetadata.title,
     },
     {
       name: `twitter:card`,
       content: `summary`,
-    },
-    {
-      name: `twitter:creator`,
-      content: site.siteMetadata.author,
     },
     {
       name: `twitter:title`,
@@ -98,18 +101,25 @@ const SEO: FunctionComponent<TSeoProps> = ({
     })
   }
 
-  if (postUrl) {
-    metaTags.push({
-      property: `og:url`,
-      content: `${site.siteMetadata.url}/${postUrl}`,
-    })
-  }
-
   if (publishedAt) {
     metaTags.push({
       property: `article:published_time`,
       content: publishedAt,
     })
+  }
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.siteMetadata.author,
+    url: site.siteMetadata.url,
+    jobTitle: "Cloud Engineer Consultant",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Amsterdam",
+      addressCountry: "NL",
+    },
+    sameAs: [site.siteMetadata.linkedIn, site.siteMetadata.github],
   }
 
   return (
@@ -120,7 +130,10 @@ const SEO: FunctionComponent<TSeoProps> = ({
       title={title}
       titleTemplate={`%s | ${site.siteMetadata.title}`}
       meta={metaTags}
-    />
+      link={[{ rel: "canonical", href: canonical }]}
+    >
+      <script type="application/ld+json">{JSON.stringify(personJsonLd)}</script>
+    </Helmet>
   )
 }
 

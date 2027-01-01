@@ -4,15 +4,16 @@ import Link from "@atoms/link/link"
 
 import styles from "./error.module.css"
 
-const Landing: FunctionComponent = () => {
+const ErrorPage: FunctionComponent = () => {
   return (
-    <section className={styles.error}>
-      <h1 className={styles.title}>Four Oh Four</h1>
+    <main className={styles.error}>
+      <h1 className={styles.title}>Page not found</h1>
       <p className={styles.description}>
-        <span>You just hit a route that doesn&#39;t exist... the sadness.</span>
+        <span>You just hit a route that doesn&#39;t exist.</span>
       </p>
-      <Link title="Go back to site" to={"/about"} as="button" />
-    </section>
-)}
+      <Link title="Go back home" to={"/"} as="button" />
+    </main>
+  )
+}
 
-export default Landing
+export default ErrorPage

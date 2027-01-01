@@ -13,24 +13,36 @@ type TStaticQuerySite = {
 }
 
 const Landing: FunctionComponent = () => {
-  const { site: { siteMetadata } }: TStaticQuerySite = useStaticQuery(graphql`
+  const {
+    site: { siteMetadata },
+  }: TStaticQuerySite = useStaticQuery(graphql`
     query {
       site {
         siteMetadata {
-            author
-          }
+          author
         }
       }
-    `)
+    }
+  `)
 
   return (
-    <section className={styles.landing}>
+    <main className={styles.landing}>
+      <h1 className={styles.visuallyHidden}>{siteMetadata.author}</h1>
       <p className={styles.intro}>
-        <span>Hi, I'm <b>{siteMetadata.author}</b>.</span>
-        <span>I'm a software developer settled in <b>Amsterdam</b>.</span>
+        <span>
+          Hi, I'm <b>{siteMetadata.author}</b>.
+        </span>
+        <span>
+          I'm a cloud engineer and consultant settled in <b>Amsterdam</b>.
+        </span>
       </p>
       <Link title="Find out more" to={"/about"} as="button" />
-    </section>
-)}
+      <nav className={styles.quickNav} aria-label="Primary">
+        <Link title="CV" to={"/cv"} />
+        <Link title="Blog" to={"/blog"} />
+      </nav>
+    </main>
+  )
+}
 
 export default Landing

@@ -6,16 +6,20 @@ import SEO from "@atoms/seo/seo"
 import play from "../helpers/dust"
 
 const NotFoundPage: FunctionComponent = () => {
-  useEffect(() => { play("d") }, [])
+  useEffect(() => {
+    play("d")
+  }, [])
   return (
     <>
       <div id="canvas" />
-      <SEO 
+      <SEO
         title="404: Not found"
-        description="This is an error page, you must have an unknown url"
+        description="This page does not exist."
+        path="/404/"
       />
-      <Error />>
+      <Error />
     </>
-)}
+  )
+}
 
 export default NotFoundPage

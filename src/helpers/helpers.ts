@@ -5,6 +5,7 @@ const builder = imageUrlBuilder({
   dataset: process.env.SANITY_DATASET || "site",
 })
 
+
 export const mapEdgesToNodes = (data: any) => {
   if (!data.edges) return []
   return data.edges.map((edge: any) => edge.node)

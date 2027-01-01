@@ -1,11 +1,9 @@
 import React, { FunctionComponent } from "react"
 import { useStaticQuery, graphql } from "gatsby"
 import PropTypes from "prop-types"
-import { OutboundLink } from "gatsby-plugin-google-analytics"
 
 import { TSiteMetaData } from "../seo/seoTypes"
-
-// import styles from "./email.module.css"
+import Outbound from "@atoms/outbound/outbound"
 import email from "@assets/images/email.svg"
 
 type TStaticQuerySite = {
@@ -21,26 +19,35 @@ type EmailPropType = {
   at?: Boolean
 }
 
-const Email: FunctionComponent<EmailPropType> = ({ hideIcon, showText, className, at }) => {
-  const { site: { siteMetadata } }: TStaticQuerySite = useStaticQuery(graphql`
-  query {
-    site {
-      siteMetadata {
-        email
+const Email: FunctionComponent<EmailPropType> = ({
+  hideIcon,
+  showText,
+  className,
+  at,
+}) => {
+  const {
+    site: { siteMetadata },
+  }: TStaticQuerySite = useStaticQuery(graphql`
+    query {
+      site {
+        siteMetadata {
+          email
+        }
       }
     }
-  }
-`)
+  `)
   return (
-    <OutboundLink
+    <Outbound
       href={`mailto:${siteMetadata.email}?subject=Hi Ben`}
       title="Mail me"
       className={className}
     >
-    {!hideIcon && <img src={email} alt="Email icon" />}
-    {showText && siteMetadata.email.replace('@', at ? `{at}` : '@')}
-    </OutboundLink>
-)}
+      {!hideIcon && <img src={email} alt="" />}
+      {showText && siteMetadata.email.replace("@", at ? `{at}` : "@")}
+      {!showText && hideIcon ? "Email" : null}
+    </Outbound>
+  )
+}
 
 Email.propTypes = {
   hideIcon: PropTypes.bool,
@@ -52,8 +59,8 @@ Email.propTypes = {
 Email.defaultProps = {
   hideIcon: false,
   showText: true,
-  className: '',
-  at: false
+  className: "",
+  at: false,
 }
 
 export default Email

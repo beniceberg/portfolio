@@ -1,12 +1,10 @@
 import React, { FunctionComponent } from "react"
 import { useStaticQuery, graphql } from "gatsby"
 import PropTypes from "prop-types"
-import { OutboundLink } from "gatsby-plugin-google-analytics"
 
 import { TSiteMetaData } from "../seo/seoTypes"
 import { normalizeTelNo } from "../../helpers/helpers"
-
-// import styles from "./whatsapp.module.css"
+import Outbound from "@atoms/outbound/outbound"
 import whatsapp from "@assets/images/whatsapp.svg"
 
 type TStaticQuerySite = {
@@ -21,39 +19,45 @@ type WhatsAppPropType = {
   className?: string
 }
 
-const WhatsApp: FunctionComponent<WhatsAppPropType> = ({ hideIcon, showText, className }) => {
-  const { site: { siteMetadata } }: TStaticQuerySite = useStaticQuery(graphql`
-  query {
-    site {
-      siteMetadata {
-        telNo
+const WhatsApp: FunctionComponent<WhatsAppPropType> = ({
+  hideIcon,
+  showText,
+  className,
+}) => {
+  const {
+    site: { siteMetadata },
+  }: TStaticQuerySite = useStaticQuery(graphql`
+    query {
+      site {
+        siteMetadata {
+          telNo
+        }
       }
     }
-  }
-`)
+  `)
   return (
-    <OutboundLink
+    <Outbound
       href={`https://wa.me/${normalizeTelNo(siteMetadata.telNo)}`}
       title="Chat with me on WhatsApp"
-      target="_blank"
-      rel="noopener"
       className={className}
     >
-    {!hideIcon && <img src={whatsapp} alt="WhatsApp icon" />}
-    {showText && siteMetadata.telNo}
-    </OutboundLink>
-)}
+      {!hideIcon && <img src={whatsapp} alt="" />}
+      {showText && siteMetadata.telNo}
+      {!showText && hideIcon ? "WhatsApp" : null}
+    </Outbound>
+  )
+}
 
 WhatsApp.propTypes = {
   hideIcon: PropTypes.bool,
   showText: PropTypes.bool,
-  className: PropTypes.string
+  className: PropTypes.string,
 }
 
 WhatsApp.defaultProps = {
   hideIcon: false,
   showText: true,
-  className: ''
+  className: "",
 }
 
 export default WhatsApp

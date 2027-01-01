@@ -4,7 +4,7 @@ exports[`Button renders correctly 1`] = `
 <button
   className="button black"
   onClick={[Function]}
-  tabIndex={0}
+  type="button"
 >
   Default Starter
 </button>
